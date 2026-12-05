@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free HTTP proxy list – checked every hour | proxy-scraper</title>
+<meta name="description" content="202 free HTTP proxies, checked about every hour: basic check, second request and content check. Download as text or filter the full list.">
+<link rel="canonical" href="https://proxy-scraper.de/http/">
+<meta property="og:title" content="Free HTTP proxy list">
+<meta property="og:description" content="202 free HTTP proxies, checked about every hour: basic check, second request and content check. Download as text or filter the full list.">
+<meta property="og:image" content="https://proxy-scraper.de/og.png">
+<meta property="og:url" content="https://proxy-scraper.de/http/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+:root { --bg: #121113; --panel: #1A191C; --line: #2B292F; --text: #EDEBE6; --muted: #9A97A0; --signal: #D4F77A;
+        --signal-ink: #D4F77A; --on-signal: #121113; color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root { --bg: #EFEFEC; --panel: #FFFFFF; --line: #DAD9D4; --text: #121113; --muted: #5F5C66;
+          --signal-ink: #3F5A00; color-scheme: light; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.55 "Geist", ui-sans-serif, system-ui,
+       sans-serif; padding-inline: 16px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 36px; }
+a { color: var(--signal-ink); }
+:focus-visible { outline: 2px solid var(--signal-ink); outline-offset: 3px; border-radius: 6px; }
+.mono { font-family: "Geist Mono", ui-monospace, Menlo, monospace; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600;
+         letter-spacing: -.03em; font-size: 18px; }
+.brand img { width: 30px; height: 30px; border-radius: 9px; }
+h1 { margin: 0; font-size: clamp(36px, 6vw, 72px); line-height: 1; letter-spacing: -.05em; font-weight: 600;
+     text-wrap: balance; }
+.lede { margin: 16px 0 0; color: var(--muted); font-size: 18px; max-width: 62ch; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 99px; text-decoration: none;
+       font-weight: 500; border: 1px solid var(--line); color: var(--text); }
+.btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+.table { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+caption { text-align: left; padding: 14px 16px 0; color: var(--muted); font-size: 13px; }
+th { text-align: left; font-weight: 500; color: var(--muted); padding: 12px 16px;
+     border-bottom: 1px solid var(--line); }
+td { padding: 10px 16px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums;
+     white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.empty { padding: 28px 16px; color: var(--muted); }
+nav h2 { font-size: 15px; font-weight: 500; color: var(--muted); margin: 0 0 10px; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { display: inline-block; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px;
+        text-decoration: none; color: var(--text); font-size: 14px; }
+nav a[aria-current] { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+footer { color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+
+.wrap > * { min-width: 0; }  /* grid items default to their content's width: the wide table would push the page */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1px; margin: 0;
+         background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.facts div { background: var(--panel); padding: 16px 18px; }
+.facts dt { font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.facts dd { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+h2 { font-size: 24px; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 600; }
+.use pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+           overflow-x: auto; font-size: 14px; margin: 0 0 10px; }
+.note { color: var(--muted); font-size: 14px; }
+.faq h3 { font-size: 18px; font-weight: 500; margin: 22px 0 6px; }
+.faq p { margin: 0; color: var(--muted); max-width: 70ch; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many free HTTP proxies work right now?", "acceptedAnswer": {"@type": "Answer", "text": "202 passed every check in the last run (05 Dec 2026, 17:27 UTC): a basic check, a second request to another site and a content check. 42 of them tunnel HTTPS with verified TLS to one test host, and 22 were on the list in 90 % or more of this week's runs. The list is checked again about every hour."}}, {"@type": "Question", "name": "Which free HTTP proxies get through to Google?", "acceptedAnswer": {"@type": "Answer", "text": "In the last check, 11 of them got through to Google search without a captcha. The site check also tries Reddit, Amazon, Instagram, TikTok and Discord – the full list on the website can be filtered by it."}}, {"@type": "Question", "name": "How do I get working HTTP proxies in code or the terminal?", "acceptedAnswer": {"@type": "Answer", "text": "Without installing anything, download proxies.txt from this page. With the tool: pipx install proxy-scraper-cli, then proxy-scraper --pick 5 --types http prints five from the hourly list. From Python, live_proxies() takes the same filters."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><img src="../logo.png" alt="">proxy-scraper</a>
+    <a href="../">All proxies</a>
+  </header>
+  <main>
+    <h1>Free HTTP proxy list</h1>
+    <p class="lede">202 HTTP proxies that passed every check in the last run (05 Dec 2026, 17:27 UTC): a basic check, a second request to another site and a test page that has to arrive unchanged.</p>
+    <div class="actions">
+      <a class="btn primary" href="proxies.txt" download>Download 202 as .txt</a>
+      <a class="btn" href="../?types=http#list">Filter the full list</a>
+      <a class="btn" href="https://github.com/maximilianfeix/proxy-scraper">Check them from your network</a>
+    </div>
+  </main>
+  <dl class="facts"><div><dt>202</dt><dd>working right now</dd></div><div><dt>42</dt><dd>tunnel HTTPS</dd></div><div><dt>22</dt><dd>on the list 90 %+ of the week</dd></div><div><dt>11</dt><dd>get through to Google</dd></div><div><dt>55 KB/s</dt><dd>median download speed</dd></div></dl>
+  <div class="table"><table><caption>The 200 fastest to load a page, as ip:port. The download has all 202 as type://ip:port.</caption><thead><tr><th scope="col">Proxy</th><th scope="col">Type</th><th scope="col">Country</th><th scope="col">Latency</th><th scope="col">Speed</th><th scope="col">Uptime</th><th scope="col">HTTPS</th><th scope="col">Gets through</th><th scope="col">Provider</th></tr></thead><tbody><tr><td class="mono"><a href="../proxy/220.116.142.217-80/">220.116.142.217:80</a></td><td>HTTP</td><td>KR</td><td>444 ms</td><td>–</td><td>88 %</td><td>no</td><td>–</td><td>Korea Telecom</td></tr>
+<tr><td class="mono"><a href="../proxy/109.199.119.160-80/">109.199.119.160:80</a></td><td>HTTP</td><td>GB</td><td>477 ms</td><td>–</td><td>99 %</td><td>no</td><td>–</td><td>Contabo GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/72.56.73.23-80/">72.56.73.23:80</a></td><td>HTTP</td><td>NL</td><td>482 ms</td><td>–</td><td>100 %</td><td>no</td><td>–</td><td>Timeweb, LLP</td></tr>
+<tr><td class="mono"><a href="../proxy/80.74.54.148-3128/">80.74.54.148:3128</a></td><td>HTTP</td><td>DE</td><td>514 ms</td><td>–</td><td>99 %</td><td>no</td><td>–</td><td>Deutsche Glasfaser Wholesale GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/176.101.220.90-8090/">176.101.220.90:8090</a></td><td>HTTP</td><td>UA</td><td>536 ms</td><td>–</td><td>70 %</td><td>no</td><td>–</td><td>SDS-Vostok Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/79.110.202.131-8081/">79.110.202.131:8081</a></td><td>HTTP</td><td>PL</td><td>552 ms</td><td>–</td><td>84 %</td><td>no</td><td>–</td><td>Korbank S. A.</td></tr>
+<tr><td class="mono"><a href="../proxy/195.114.209.50-80/">195.114.209.50:80</a></td><td>HTTP</td><td>ES</td><td>565 ms</td><td>–</td><td>96 %</td><td>no</td><td>–</td><td>GIGAS HOSTING S.A.</td></tr>
+<tr><td class="mono"><a href="../proxy/121.40.189.171-8000/">121.40.189.171:8000</a></td><td>HTTP</td><td>CN</td><td>569 ms</td><td>–</td><td>95 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/203.95.198.179-8080/">203.95.198.179:8080</a></td><td>HTTP</td><td>KH</td><td>489 ms</td><td>–</td><td>10 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/34.170.15.20-80/">34.170.15.20:80</a></td><td>HTTP</td><td>US</td><td>288 ms</td><td>–</td><td>86 %</td><td>no</td><td>–</td><td>Google LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/45.195.104.6-80/">45.195.104.6:80</a></td><td>HTTP</td><td>CO</td><td>633 ms</td><td>–</td><td>99 %</td><td>no</td><td>–</td><td>IN QUALITY TELECOMUNICATIONS S.A.S. ZOMA</td></tr>
+<tr><td class="mono"><a href="../proxy/203.95.198.185-8080/">203.95.198.185:8080</a></td><td>HTTP</td><td>KH</td><td>643 ms</td><td>–</td><td>86 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/203.95.196.176-8080/">203.95.196.176:8080</a></td><td>HTTP</td><td>KH</td><td>683 ms</td><td>–</td><td>61 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/82.152.163.174-80/">82.152.163.174:80</a></td><td>HTTP</td><td>HK</td><td>434 ms</td><td>–</td><td>14 %</td><td>no</td><td>–</td><td>Hytron Network Services Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/178.140.3.161-5678/">178.140.3.161:5678</a></td><td>HTTP</td><td>RU</td><td>520 ms</td><td>–</td><td>82 %</td><td>no</td><td>–</td><td>PJSC Rostelecom</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.246-80/">197.221.240.246:80</a></td><td>HTTP</td><td>ZW</td><td>918 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.208-80/">41.220.16.208:80</a></td><td>HTTP</td><td>ZW</td><td>919 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.214-80/">41.220.16.214:80</a></td><td>HTTP</td><td>ZW</td><td>922 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.235.122-80/">197.221.235.122:80</a></td><td>HTTP</td><td>ZW</td><td>924 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.234.253-80/">197.221.234.253:80</a></td><td>HTTP</td><td>ZW</td><td>925 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.209-80/">41.220.16.209:80</a></td><td>HTTP</td><td>ZW</td><td>927 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.223-80/">41.220.16.223:80</a></td><td>HTTP</td><td>ZW</td><td>927 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.249.196-80/">197.221.249.196:80</a></td><td>HTTP</td><td>ZW</td><td>928 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.234.149-80/">197.221.234.149:80</a></td><td>HTTP</td><td>ZW</td><td>932 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.182-80/">197.221.240.182:80</a></td><td>HTTP</td><td>ZW</td><td>934 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.247-80/">197.221.240.247:80</a></td><td>HTTP</td><td>ZW</td><td>935 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/153.0.171.163-8085/">153.0.171.163:8085</a></td><td>HTTP</td><td>CN</td><td>567 ms</td><td>–</td><td>92 %</td><td>no</td><td>–</td><td>CHINA UNICOM China169 Backbone</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.249.199-80/">197.221.249.199:80</a></td><td>HTTP</td><td>ZW</td><td>963 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.218-80/">41.220.16.218:80</a></td><td>HTTP</td><td>ZW</td><td>963 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/47.107.108.142-8080/">47.107.108.142:8080</a></td><td>HTTP</td><td>CN</td><td>862 ms</td><td>–</td><td>93 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.133.26.11-8080/">103.133.26.11:8080</a></td><td>HTTP</td><td>ID</td><td>648 ms</td><td>83 KB/s</td><td>65 %</td><td>yes</td><td>Google, Reddit, Amazon, Discord</td><td>PT PHATRIA INTI PERSADA</td></tr>
+<tr><td class="mono"><a href="../proxy/103.133.26.50-8080/">103.133.26.50:8080</a></td><td>HTTP</td><td>ID</td><td>561 ms</td><td>74 KB/s</td><td>85 %</td><td>yes</td><td>Google, Reddit, Instagram, Discord</td><td>PT PHATRIA INTI PERSADA</td></tr>
+<tr><td class="mono"><a href="../proxy/174.138.119.88-80/">174.138.119.88:80</a></td><td>HTTP</td><td>US</td><td>249 ms</td><td>–</td><td>54 %</td><td>no</td><td>–</td><td>DigitalOcean, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/51.159.28.39-80/">51.159.28.39:80</a></td><td>HTTP</td><td>FR</td><td>359 ms</td><td>–</td><td>66 %</td><td>no</td><td>–</td><td>Scaleway SAS</td></tr>
+<tr><td class="mono"><a href="../proxy/91.107.248.7-80/">91.107.248.7:80</a></td><td>HTTP</td><td>DE</td><td>363 ms</td><td>–</td><td>85 %</td><td>no</td><td>–</td><td>Hetzner Online GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/83.168.74.163-8080/">83.168.74.163:8080</a></td><td>HTTP</td><td>PL</td><td>392 ms</td><td>–</td><td>92 %</td><td>no</td><td>–</td><td>Korbank S. A.</td></tr>
+<tr><td class="mono"><a href="../proxy/39.106.192.29-8443/">39.106.192.29:8443</a></td><td>HTTP</td><td>CN</td><td>1,445 ms</td><td>–</td><td>100 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.210-80/">41.220.16.210:80</a></td><td>HTTP</td><td>ZW</td><td>1,459 ms</td><td>–</td><td>59 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.176-80/">197.221.240.176:80</a></td><td>HTTP</td><td>ZW</td><td>1,461 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.22.7-80/">41.220.22.7:80</a></td><td>HTTP</td><td>ZW</td><td>1,464 ms</td><td>–</td><td>59 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/103.133.26.73-3128/">103.133.26.73:3128</a></td><td>HTTP</td><td>ID</td><td>517 ms</td><td>58 KB/s</td><td>86 %</td><td>yes</td><td>Google, Reddit, Instagram, Discord</td><td>PT PHATRIA INTI PERSADA</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.22.6-80/">41.220.22.6:80</a></td><td>HTTP</td><td>ZW</td><td>1,490 ms</td><td>–</td><td>39 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.249.197-80/">197.221.249.197:80</a></td><td>HTTP</td><td>ZW</td><td>1,491 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.211-80/">41.220.16.211:80</a></td><td>HTTP</td><td>ZW</td><td>1,492 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.234.252-80/">197.221.234.252:80</a></td><td>HTTP</td><td>ZW</td><td>1,496 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/221.153.92.39-80/">221.153.92.39:80</a></td><td>HTTP</td><td>KR</td><td>457 ms</td><td>–</td><td>49 %</td><td>no</td><td>–</td><td>Korea Telecom</td></tr>
+<tr><td class="mono"><a href="../proxy/112.184.234.229-80/">112.184.234.229:80</a></td><td>HTTP</td><td>KR</td><td>471 ms</td><td>–</td><td>86 %</td><td>no</td><td>–</td><td>Korea Telecom</td></tr>
+<tr><td class="mono"><a href="../proxy/175.210.254.155-80/">175.210.254.155:80</a></td><td>HTTP</td><td>KR</td><td>479 ms</td><td>–</td><td>52 %</td><td>no</td><td>–</td><td>Korea Telecom</td></tr>
+<tr><td class="mono"><a href="../proxy/122.116.125.115-8888/">122.116.125.115:8888</a></td><td>HTTP</td><td>TW</td><td>488 ms</td><td>–</td><td>60 %</td><td>no</td><td>–</td><td>Chunghwa Telecom Co., Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/182.155.254.159-80/">182.155.254.159:80</a></td><td>HTTP</td><td>TW</td><td>497 ms</td><td>–</td><td>53 %</td><td>no</td><td>–</td><td>VEE TIME CORP.</td></tr>
+<tr><td class="mono"><a href="../proxy/119.194.72.67-80/">119.194.72.67:80</a></td><td>HTTP</td><td>KR</td><td>513 ms</td><td>–</td><td>20 %</td><td>no</td><td>–</td><td>Korea Telecom</td></tr>
+<tr><td class="mono"><a href="../proxy/60.247.225.197-8880/">60.247.225.197:8880</a></td><td>HTTP</td><td>CN</td><td>520 ms</td><td>–</td><td>2 %</td><td>no</td><td>–</td><td>CHINANET SiChuan Telecom Internet Data C</td></tr>
+<tr><td class="mono"><a href="../proxy/37.110.147.13-80/">37.110.147.13:80</a></td><td>HTTP</td><td>RU</td><td>533 ms</td><td>–</td><td>49 %</td><td>no</td><td>–</td><td>PJSC Rostelecom</td></tr>
+<tr><td class="mono"><a href="../proxy/103.216.51.2-8080/">103.216.51.2:8080</a></td><td>HTTP</td><td>KH</td><td>544 ms</td><td>–</td><td>79 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/185.49.31.205-8080/">185.49.31.205:8080</a></td><td>HTTP</td><td>PL</td><td>558 ms</td><td>–</td><td>98 %</td><td>no</td><td>–</td><td>Korbank S. A.</td></tr>
+<tr><td class="mono"><a href="../proxy/79.174.12.190-80/">79.174.12.190:80</a></td><td>HTTP</td><td>RU</td><td>565 ms</td><td>–</td><td>63 %</td><td>no</td><td>–</td><td>JSC IOT</td></tr>
+<tr><td class="mono"><a href="../proxy/47.103.30.64-8080/">47.103.30.64:8080</a></td><td>HTTP</td><td>CN</td><td>565 ms</td><td>–</td><td>80 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/176.106.241.50-80/">176.106.241.50:80</a></td><td>HTTP</td><td>RU</td><td>568 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>NPF SOFTVIDEO Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.216.50.11-8080/">103.216.50.11:8080</a></td><td>HTTP</td><td>KH</td><td>575 ms</td><td>–</td><td>76 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/196.251.131.91-8080/">196.251.131.91:8080</a></td><td>HTTP</td><td>ZA</td><td>1,715 ms</td><td>–</td><td>47 %</td><td>no</td><td>–</td><td>Accelerit Technologies PTY LTD</td></tr>
+<tr><td class="mono"><a href="../proxy/114.55.168.172-8080/">114.55.168.172:8080</a></td><td>HTTP</td><td>CN</td><td>600 ms</td><td>–</td><td>83 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/115.127.31.66-8080/">115.127.31.66:8080</a></td><td>HTTP</td><td>BD</td><td>608 ms</td><td>–</td><td>76 %</td><td>no</td><td>–</td><td>BRACNet Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/93.171.157.249-8080/">93.171.157.249:8080</a></td><td>HTTP</td><td>RU</td><td>648 ms</td><td>–</td><td>38 %</td><td>no</td><td>–</td><td>Vikscom Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/185.224.11.59-8080/">185.224.11.59:8080</a></td><td>HTTP</td><td>RU</td><td>651 ms</td><td>–</td><td>80 %</td><td>no</td><td>–</td><td>LLC SIP &quot;NIS&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/47.105.210.152-9008/">47.105.210.152:9008</a></td><td>HTTP</td><td>CN</td><td>669 ms</td><td>–</td><td>91 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/170.244.26.206-8888/">170.244.26.206:8888</a></td><td>HTTP</td><td>BR</td><td>683 ms</td><td>–</td><td>91 %</td><td>no</td><td>–</td><td>ZANCHET E PAIM TELECOM LTDA ME</td></tr>
+<tr><td class="mono"><a href="../proxy/170.244.27.58-8888/">170.244.27.58:8888</a></td><td>HTTP</td><td>BR</td><td>697 ms</td><td>–</td><td>91 %</td><td>no</td><td>–</td><td>ZANCHET E PAIM TELECOM LTDA ME</td></tr>
+<tr><td class="mono"><a href="../proxy/167.99.236.14-80/">167.99.236.14:80</a></td><td>HTTP</td><td>US</td><td>704 ms</td><td>–</td><td>60 %</td><td>no</td><td>–</td><td>DigitalOcean, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/196.1.93.16-80/">196.1.93.16:80</a></td><td>HTTP</td><td>SN</td><td>705 ms</td><td>–</td><td>61 %</td><td>no</td><td>–</td><td>Universite Cheikh Anta DIOP de DAKAR</td></tr>
+<tr><td class="mono"><a href="../proxy/196.1.97.198-80/">196.1.97.198:80</a></td><td>HTTP</td><td>SN</td><td>705 ms</td><td>–</td><td>85 %</td><td>no</td><td>–</td><td>Universite Cheikh Anta DIOP de DAKAR</td></tr>
+<tr><td class="mono"><a href="../proxy/109.194.34.246-8082/">109.194.34.246:8082</a></td><td>HTTP</td><td>RU</td><td>705 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>JSC &quot;ER-Telecom Holding&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/103.51.223.133-8080/">103.51.223.133:8080</a></td><td>HTTP</td><td>IN</td><td>729 ms</td><td>–</td><td>97 %</td><td>no</td><td>–</td><td>Galaxynet Connections Private Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/91.202.185.69-80/">91.202.185.69:80</a></td><td>HTTP</td><td>RU</td><td>776 ms</td><td>–</td><td>62 %</td><td>no</td><td>–</td><td>Globalcom Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/143.42.66.91-80/">143.42.66.91:80</a></td><td>HTTP</td><td>SG</td><td>782 ms</td><td>–</td><td>46 %</td><td>no</td><td>–</td><td>Viewqwest Pte Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.213-80/">41.220.16.213:80</a></td><td>HTTP</td><td>ZW</td><td>926 ms</td><td>–</td><td>55 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.215-80/">41.220.16.215:80</a></td><td>HTTP</td><td>ZW</td><td>927 ms</td><td>–</td><td>55 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/41.220.16.219-80/">41.220.16.219:80</a></td><td>HTTP</td><td>ZW</td><td>930 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/39.109.113.97-4090/">39.109.113.97:4090</a></td><td>HTTP</td><td>HK</td><td>932 ms</td><td>–</td><td>67 %</td><td>no</td><td>–</td><td>YISU CLOUD LTD</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.178-80/">197.221.240.178:80</a></td><td>HTTP</td><td>ZW</td><td>936 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/188.112.131.195-80/">188.112.131.195:80</a></td><td>HTTP</td><td>LV</td><td>942 ms</td><td>–</td><td>71 %</td><td>no</td><td>–</td><td>SIA &quot;BITE Latvija&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/46.35.9.110-80/">46.35.9.110:80</a></td><td>HTTP</td><td>FR</td><td>411 ms</td><td>–</td><td>61 %</td><td>no</td><td>–</td><td>Societe Francaise Du Radiotelephone - SF</td></tr>
+<tr><td class="mono"><a href="../proxy/216.250.14.220-1080/">216.250.14.220:1080</a></td><td>HTTP</td><td>TM</td><td>1,697 ms</td><td>–</td><td>81 %</td><td>no</td><td>–</td><td>State Company of Electro Communications </td></tr>
+<tr><td class="mono"><a href="../proxy/77.38.244.214-80/">77.38.244.214:80</a></td><td>HTTP</td><td>LV</td><td>971 ms</td><td>–</td><td>72 %</td><td>no</td><td>–</td><td>SIA &quot;BITE Latvija&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/82.152.163.179-80/">82.152.163.179:80</a></td><td>HTTP</td><td>HK</td><td>437 ms</td><td>–</td><td>20 %</td><td>no</td><td>–</td><td>Hytron Network Services Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/82.152.164.154-80/">82.152.164.154:80</a></td><td>HTTP</td><td>HK</td><td>452 ms</td><td>–</td><td>15 %</td><td>no</td><td>–</td><td>Hytron Network Services Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/87.226.22.225-80/">87.226.22.225:80</a></td><td>HTTP</td><td>LV</td><td>494 ms</td><td>–</td><td>39 %</td><td>no</td><td>–</td><td>SIA &quot;BITE Latvija&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/158.58.187.50-3128/">158.58.187.50:3128</a></td><td>HTTP</td><td>IR</td><td>622 ms</td><td>40 KB/s</td><td>58 %</td><td>yes</td><td>–</td><td>Faraso Samaneh Pasargad Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.133.26.119-8080/">103.133.26.119:8080</a></td><td>HTTP</td><td>ID</td><td>689 ms</td><td>41 KB/s</td><td>70 %</td><td>yes</td><td>Google, Reddit, Amazon, Instagram, Discord</td><td>PT PHATRIA INTI PERSADA</td></tr>
+<tr><td class="mono"><a href="../proxy/188.191.165.159-8080/">188.191.165.159:8080</a></td><td>HTTP</td><td>RU</td><td>549 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Intelsc Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/31.10.83.158-8080/">31.10.83.158:8080</a></td><td>HTTP</td><td>RU</td><td>552 ms</td><td>–</td><td>64 %</td><td>no</td><td>–</td><td>JSC &quot;AVIEL&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/103.133.26.72-8080/">103.133.26.72:8080</a></td><td>HTTP</td><td>ID</td><td>547 ms</td><td>38 KB/s</td><td>85 %</td><td>yes</td><td>Google, Reddit, Instagram, Discord</td><td>PT PHATRIA INTI PERSADA</td></tr>
+<tr><td class="mono"><a href="../proxy/101.132.222.120-80/">101.132.222.120:80</a></td><td>HTTP</td><td>CN</td><td>558 ms</td><td>–</td><td>99 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.118.47.205-8080/">103.118.47.205:8080</a></td><td>HTTP</td><td>KH</td><td>590 ms</td><td>–</td><td>52 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/47.98.242.7-84/">47.98.242.7:84</a></td><td>HTTP</td><td>CN</td><td>597 ms</td><td>–</td><td>58 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/31.148.207.153-80/">31.148.207.153:80</a></td><td>HTTP</td><td>UA</td><td>600 ms</td><td>–</td><td>49 %</td><td>no</td><td>–</td><td>MAGICOM Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/203.95.197.15-8080/">203.95.197.15:8080</a></td><td>HTTP</td><td>KH</td><td>1,234 ms</td><td>–</td><td>10 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/123.57.0.163-8888/">123.57.0.163:8888</a></td><td>HTTP</td><td>CN</td><td>661 ms</td><td>–</td><td>52 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.240.240-80/">197.221.240.240:80</a></td><td>HTTP</td><td>ZW</td><td>1,491 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.237.248-80/">197.221.237.248:80</a></td><td>HTTP</td><td>ZW</td><td>1,493 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/197.221.249.198-80/">197.221.249.198:80</a></td><td>HTTP</td><td>ZW</td><td>1,495 ms</td><td>–</td><td>56 %</td><td>no</td><td>–</td><td>Telone PVT Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/51.75.206.209-80/">51.75.206.209:80</a></td><td>HTTP</td><td>FR</td><td>1,505 ms</td><td>–</td><td>73 %</td><td>no</td><td>–</td><td>OVH SAS</td></tr>
+<tr><td class="mono"><a href="../proxy/31.220.78.244-80/">31.220.78.244:80</a></td><td>HTTP</td><td>DE</td><td>1,651 ms</td><td>–</td><td>59 %</td><td>no</td><td>–</td><td>Contabo GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/39.106.170.168-8080/">39.106.170.168:8080</a></td><td>HTTP</td><td>CN</td><td>959 ms</td><td>–</td><td>80 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8088/">102.244.78.61:8088</a></td><td>HTTP</td><td>CM</td><td>984 ms</td><td>–</td><td>59 %</td><td>no</td><td>–</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/89.188.242.243-80/">89.188.242.243:80</a></td><td>HTTP</td><td>RU</td><td>1,004 ms</td><td>–</td><td>39 %</td><td>no</td><td>–</td><td>PJSC &quot;Vimpelcom&quot;</td></tr>
+<tr><td class="mono"><a href="../proxy/145.220.227.67-8080/">145.220.227.67:8080</a></td><td>HTTP</td><td>NL</td><td>487 ms</td><td>–</td><td>98 %</td><td>yes</td><td>–</td><td>SURF B.V.</td></tr>
+<tr><td class="mono"><a href="../proxy/145.220.227.28-8080/">145.220.227.28:8080</a></td><td>HTTP</td><td>NL</td><td>488 ms</td><td>–</td><td>98 %</td><td>yes</td><td>–</td><td>SURF B.V.</td></tr>
+<tr><td class="mono"><a href="../proxy/145.220.227.24-8080/">145.220.227.24:8080</a></td><td>HTTP</td><td>NL</td><td>489 ms</td><td>–</td><td>98 %</td><td>yes</td><td>–</td><td>SURF B.V.</td></tr>
+<tr><td class="mono"><a href="../proxy/145.220.227.2-3128/">145.220.227.2:3128</a></td><td>HTTP</td><td>NL</td><td>490 ms</td><td>–</td><td>98 %</td><td>yes</td><td>–</td><td>SURF B.V.</td></tr>
+<tr><td class="mono"><a href="../proxy/205.251.9.5-808/">205.251.9.5:808</a></td><td>HTTP</td><td>US</td><td>168 ms</td><td>–</td><td>1 %</td><td>no</td><td>–</td><td>Atlantic Metro Communications II, Inc.</td></tr>
+<tr><td class="mono"><a href="../proxy/34.81.160.132-80/">34.81.160.132:80</a></td><td>HTTP</td><td>TW</td><td>2,303 ms</td><td>–</td><td>71 %</td><td>no</td><td>–</td><td>Google LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/69.48.201.94-80/">69.48.201.94:80</a></td><td>HTTP</td><td>US</td><td>261 ms</td><td>–</td><td>48 %</td><td>no</td><td>–</td><td>IONOS SE</td></tr>
+<tr><td class="mono"><a href="../proxy/12.50.107.216-80/">12.50.107.216:80</a></td><td>HTTP</td><td>US</td><td>302 ms</td><td>–</td><td>13 %</td><td>no</td><td>–</td><td>AT&amp;T Enterprises, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/12.50.107.217-80/">12.50.107.217:80</a></td><td>HTTP</td><td>US</td><td>302 ms</td><td>–</td><td>19 %</td><td>no</td><td>–</td><td>AT&amp;T Enterprises, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/12.50.107.219-80/">12.50.107.219:80</a></td><td>HTTP</td><td>US</td><td>306 ms</td><td>–</td><td>29 %</td><td>no</td><td>–</td><td>AT&amp;T Enterprises, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/12.50.107.220-80/">12.50.107.220:80</a></td><td>HTTP</td><td>US</td><td>312 ms</td><td>–</td><td>24 %</td><td>no</td><td>–</td><td>AT&amp;T Enterprises, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/12.50.107.221-80/">12.50.107.221:80</a></td><td>HTTP</td><td>US</td><td>314 ms</td><td>–</td><td>20 %</td><td>no</td><td>–</td><td>AT&amp;T Enterprises, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/64.188.29.191-8080/">64.188.29.191:8080</a></td><td>HTTP</td><td>US</td><td>315 ms</td><td>–</td><td>98 %</td><td>no</td><td>–</td><td>HostPapa</td></tr>
+<tr><td class="mono"><a href="../proxy/194.150.110.134-80/">194.150.110.134:80</a></td><td>HTTP</td><td>DK</td><td>377 ms</td><td>–</td><td>71 %</td><td>no</td><td>–</td><td>Rackhosting.com ApS</td></tr>
+<tr><td class="mono"><a href="../proxy/185.85.111.18-80/">185.85.111.18:80</a></td><td>HTTP</td><td>CH</td><td>381 ms</td><td>–</td><td>33 %</td><td>no</td><td>–</td><td>Datasource AG</td></tr>
+<tr><td class="mono"><a href="../proxy/85.137.90.190-80/">85.137.90.190:80</a></td><td>HTTP</td><td>NL</td><td>396 ms</td><td>–</td><td>46 %</td><td>no</td><td>–</td><td>CLODO CLOUD SERVICE CO. L.L.C</td></tr>
+<tr><td class="mono"><a href="../proxy/27.109.158.122-80/">27.109.158.122:80</a></td><td>HTTP</td><td>MO</td><td>491 ms</td><td>–</td><td>35 %</td><td>no</td><td>–</td><td>Companhia de Telecomunicacoes de Macau</td></tr>
+<tr><td class="mono"><a href="../proxy/36.111.205.240-6666/">36.111.205.240:6666</a></td><td>HTTP</td><td>CN</td><td>2,033 ms</td><td>–</td><td>8 %</td><td>no</td><td>–</td><td>No.293,Wanbao Avenue</td></tr>
+<tr><td class="mono"><a href="../proxy/203.19.38.114-1080/">203.19.38.114:1080</a></td><td>HTTP</td><td>HK</td><td>554 ms</td><td>–</td><td>98 %</td><td>no</td><td>–</td><td>China Telecom Global Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/103.63.190.72-8080/">103.63.190.72:8080</a></td><td>HTTP</td><td>KH</td><td>568 ms</td><td>–</td><td>57 %</td><td>no</td><td>–</td><td>Today Communication Co.,Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/159.65.221.25-80/">159.65.221.25:80</a></td><td>HTTP</td><td>US</td><td>569 ms</td><td>–</td><td>76 %</td><td>no</td><td>–</td><td>DigitalOcean, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/103.173.100.213-8080/">103.173.100.213:8080</a></td><td>HTTP</td><td>BD</td><td>596 ms</td><td>83 KB/s</td><td>1 %</td><td>yes</td><td>Google, Reddit, Instagram, Discord</td><td>Tomato Web (Pvt) Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/120.26.0.11-8880/">120.26.0.11:8880</a></td><td>HTTP</td><td>CN</td><td>604 ms</td><td>–</td><td>30 %</td><td>no</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/138.68.235.51-80/">138.68.235.51:80</a></td><td>HTTP</td><td>US</td><td>3,310 ms</td><td>–</td><td>51 %</td><td>no</td><td>–</td><td>DigitalOcean, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/154.201.127.158-8080/">154.201.127.158:8080</a></td><td>HTTP</td><td>IN</td><td>652 ms</td><td>–</td><td>14 %</td><td>no</td><td>–</td><td>CtrlS</td></tr>
+<tr><td class="mono"><a href="../proxy/84.55.46.85-8000/">84.55.46.85:8000</a></td><td>HTTP</td><td>LT</td><td>685 ms</td><td>–</td><td>76 %</td><td>no</td><td>–</td><td>UAB INIT</td></tr>
+<tr><td class="mono"><a href="../proxy/43.128.144.133-18080/">43.128.144.133:18080</a></td><td>HTTP</td><td>KR</td><td>2,020 ms</td><td>23 KB/s</td><td>68 %</td><td>yes</td><td>Discord</td><td>Shenzhen Tencent Computer Systems Compan</td></tr>
+<tr><td class="mono"><a href="../proxy/185.88.177.40-80/">185.88.177.40:80</a></td><td>HTTP</td><td>IR</td><td>721 ms</td><td>–</td><td>26 %</td><td>no</td><td>–</td><td>Fannavari Etelaate Samane Kavoshgar Ide </td></tr>
+<tr><td class="mono"><a href="../proxy/103.244.243.155-3128/">103.244.243.155:3128</a></td><td>HTTP</td><td>IN</td><td>1,559 ms</td><td>–</td><td>55 %</td><td>yes</td><td>Discord</td><td>Meghbela Cable &amp; Broadband Services (P) </td></tr>
+<tr><td class="mono"><a href="../proxy/45.194.2.104-8080/">45.194.2.104:8080</a></td><td>HTTP</td><td>IN</td><td>731 ms</td><td>74 KB/s</td><td>9 %</td><td>yes</td><td>Google, Reddit, Discord</td><td>CtrlS</td></tr>
+<tr><td class="mono"><a href="../proxy/190.110.226.122-80/">190.110.226.122:80</a></td><td>HTTP</td><td>PY</td><td>859 ms</td><td>–</td><td>80 %</td><td>no</td><td>–</td><td>TECNOLOGIA EN ELECTRONICA E INFORMATICA </td></tr>
+<tr><td class="mono"><a href="../proxy/122.160.30.99-80/">122.160.30.99:80</a></td><td>HTTP</td><td>IN</td><td>3,875 ms</td><td>–</td><td>40 %</td><td>no</td><td>–</td><td>Bharti Airtel Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/165.154.162.73-8888/">165.154.162.73:8888</a></td><td>HTTP</td><td>US</td><td>291 ms</td><td>–</td><td>55 %</td><td>yes</td><td>–</td><td>UCLOUD INFORMATION TECHNOLOGY (HK) LIMIT</td></tr>
+<tr><td class="mono"><a href="../proxy/173.212.207.102-1214/">173.212.207.102:1214</a></td><td>HTTP</td><td>DE</td><td>2,185 ms</td><td>55 KB/s</td><td>74 %</td><td>yes</td><td>Reddit, TikTok, Discord</td><td>Contabo GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/156.38.112.11-80/">156.38.112.11:80</a></td><td>HTTP</td><td>GH</td><td>951 ms</td><td>–</td><td>82 %</td><td>no</td><td>–</td><td>THE UNIVERSITY OF CAPE COAST</td></tr>
+<tr><td class="mono"><a href="../proxy/164.52.11.194-18080/">164.52.11.194:18080</a></td><td>HTTP</td><td>TW</td><td>3,594 ms</td><td>–</td><td>70 %</td><td>yes</td><td>–</td><td>CDS Global Cloud Co., Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/158.58.187.50-8080/">158.58.187.50:8080</a></td><td>HTTP</td><td>IR</td><td>699 ms</td><td>–</td><td>54 %</td><td>yes</td><td>–</td><td>Faraso Samaneh Pasargad Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/104.168.132.240-3128/">104.168.132.240:3128</a></td><td>HTTP</td><td>US</td><td>3,126 ms</td><td>–</td><td>46 %</td><td>no</td><td>–</td><td>HostPapa</td></tr>
+<tr><td class="mono"><a href="../proxy/196.223.129.21-80/">196.223.129.21:80</a></td><td>HTTP</td><td>ZA</td><td>1,165 ms</td><td>–</td><td>72 %</td><td>no</td><td>–</td><td>HERO TELECOMS (PTY) LTD</td></tr>
+<tr><td class="mono"><a href="../proxy/103.81.86.170-8888/">103.81.86.170:8888</a></td><td>HTTP</td><td>VN</td><td>6,389 ms</td><td>38 KB/s</td><td>20 %</td><td>yes</td><td>Reddit, Discord</td><td>Thien Quang Digital technology joint sto</td></tr>
+<tr><td class="mono"><a href="../proxy/103.156.16.237-8090/">103.156.16.237:8090</a></td><td>HTTP</td><td>ID</td><td>3,239 ms</td><td>–</td><td>7 %</td><td>no</td><td>–</td><td>RSTNET</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8080/">102.244.78.61:8080</a></td><td>HTTP</td><td>CM</td><td>979 ms</td><td>–</td><td>61 %</td><td>yes</td><td>Reddit</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8087/">102.244.78.61:8087</a></td><td>HTTP</td><td>CM</td><td>980 ms</td><td>–</td><td>61 %</td><td>yes</td><td>Reddit</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8083/">102.244.78.61:8083</a></td><td>HTTP</td><td>CM</td><td>981 ms</td><td>–</td><td>60 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8089/">102.244.78.61:8089</a></td><td>HTTP</td><td>CM</td><td>984 ms</td><td>–</td><td>60 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8090/">102.244.78.61:8090</a></td><td>HTTP</td><td>CM</td><td>997 ms</td><td>–</td><td>62 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8085/">102.244.78.61:8085</a></td><td>HTTP</td><td>CM</td><td>998 ms</td><td>–</td><td>62 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8084/">102.244.78.61:8084</a></td><td>HTTP</td><td>CM</td><td>1,005 ms</td><td>–</td><td>60 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/114.111.151.41-80/">114.111.151.41:80</a></td><td>HTTP</td><td>AU</td><td>4,891 ms</td><td>–</td><td>59 %</td><td>no</td><td>–</td><td>Intervolve Pty Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/103.88.234.239-40006/">103.88.234.239:40006</a></td><td>HTTP</td><td>US</td><td>1,405 ms</td><td>89 KB/s</td><td>27 %</td><td>yes</td><td>Google, Reddit, Discord</td><td>Cloudflare, Inc.</td></tr>
+<tr><td class="mono"><a href="../proxy/188.129.8.242-81/">188.129.8.242:81</a></td><td>HTTP</td><td>HR</td><td>1,330 ms</td><td>–</td><td>9 %</td><td>no</td><td>–</td><td>A1 Hrvatska d.o.o.</td></tr>
+<tr><td class="mono"><a href="../proxy/82.148.13.136-80/">82.148.13.136:80</a></td><td>HTTP</td><td>RU</td><td>5,192 ms</td><td>–</td><td>24 %</td><td>no</td><td>–</td><td>JSC Selectel</td></tr>
+<tr><td class="mono"><a href="../proxy/34.122.187.196-80/">34.122.187.196:80</a></td><td>HTTP</td><td>US</td><td>5,535 ms</td><td>–</td><td>68 %</td><td>no</td><td>–</td><td>Google LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/106.14.104.209-8080/">106.14.104.209:8080</a></td><td>HTTP</td><td>CN</td><td>568 ms</td><td>–</td><td>84 %</td><td>yes</td><td>–</td><td>Hangzhou Alibaba Advertising Co.,Ltd.</td></tr>
+<tr><td class="mono"><a href="../proxy/31.28.4.192-80/">31.28.4.192:80</a></td><td>HTTP</td><td>RU</td><td>6,480 ms</td><td>–</td><td>43 %</td><td>no</td><td>–</td><td>Citytelecom LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/195.158.8.123-3128/">195.158.8.123:3128</a></td><td>HTTP</td><td>UZ</td><td>7,191 ms</td><td>–</td><td>67 %</td><td>no</td><td>–</td><td>&quot;Uzbektelekom&quot; Joint Stock Company</td></tr>
+<tr><td class="mono"><a href="../proxy/103.165.41.114-3128/">103.165.41.114:3128</a></td><td>HTTP</td><td>ID</td><td>3,572 ms</td><td>–</td><td>69 %</td><td>yes</td><td>–</td><td>PT iForte Global Internet</td></tr>
+<tr><td class="mono"><a href="../proxy/103.195.65.243-8080/">103.195.65.243:8080</a></td><td>HTTP</td><td>ID</td><td>2,336 ms</td><td>–</td><td>11 %</td><td>no</td><td>–</td><td>PT Perwira Media Solusi</td></tr>
+<tr><td class="mono"><a href="../proxy/154.94.239.25-80/">154.94.239.25:80</a></td><td>HTTP</td><td>US</td><td>2,475 ms</td><td>–</td><td>4 %</td><td>no</td><td>–</td><td>cognetcloud INC</td></tr>
+<tr><td class="mono"><a href="../proxy/194.14.207.87-8001/">194.14.207.87:8001</a></td><td>HTTP</td><td>SE</td><td>3,000 ms</td><td>–</td><td>18 %</td><td>no</td><td>–</td><td>Yelles AB</td></tr>
+<tr><td class="mono"><a href="../proxy/103.154.178.192-8097/">103.154.178.192:8097</a></td><td>HTTP</td><td>ID</td><td>3,044 ms</td><td>84 KB/s</td><td>2 %</td><td>yes</td><td>–</td><td>PT Aneka Teguh Jaya</td></tr>
+<tr><td class="mono"><a href="../proxy/103.195.65.170-80/">103.195.65.170:80</a></td><td>HTTP</td><td>ID</td><td>2,904 ms</td><td>–</td><td>17 %</td><td>yes</td><td>–</td><td>PT Perwira Media Solusi</td></tr>
+<tr><td class="mono"><a href="../proxy/103.88.234.239-40016/">103.88.234.239:40016</a></td><td>HTTP</td><td>US</td><td>3,218 ms</td><td>–</td><td>25 %</td><td>no</td><td>–</td><td>Cloudflare, Inc.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.88.234.239-40011/">103.88.234.239:40011</a></td><td>HTTP</td><td>US</td><td>1,426 ms</td><td>33 KB/s</td><td>19 %</td><td>yes</td><td>Google, Discord</td><td>Cloudflare, Inc.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.151.20.131-80/">103.151.20.131:80</a></td><td>HTTP</td><td>ID</td><td>7,116 ms</td><td>–</td><td>44 %</td><td>no</td><td>–</td><td>Dinas Komunikasi dan Informatika Kota Ma</td></tr>
+<tr><td class="mono"><a href="../proxy/201.222.50.218-80/">201.222.50.218:80</a></td><td>HTTP</td><td>PY</td><td>3,313 ms</td><td>–</td><td>62 %</td><td>no</td><td>–</td><td>TECNOLOGIA EN ELECTRONICA E INFORMATICA </td></tr>
+<tr><td class="mono"><a href="../proxy/36.111.205.203-6666/">36.111.205.203:6666</a></td><td>HTTP</td><td>CN</td><td>3,314 ms</td><td>–</td><td>26 %</td><td>no</td><td>–</td><td>No.293,Wanbao Avenue</td></tr>
+<tr><td class="mono"><a href="../proxy/195.72.143.238-8080/">195.72.143.238:8080</a></td><td>HTTP</td><td>LV</td><td>3,391 ms</td><td>–</td><td>6 %</td><td>no</td><td>–</td><td>SIA RixHost</td></tr>
+<tr><td class="mono"><a href="../proxy/143.198.135.176-80/">143.198.135.176:80</a></td><td>HTTP</td><td>US</td><td>7,423 ms</td><td>–</td><td>55 %</td><td>no</td><td>–</td><td>DigitalOcean, LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/162.240.19.30-80/">162.240.19.30:80</a></td><td>HTTP</td><td>US</td><td>7,451 ms</td><td>–</td><td>52 %</td><td>no</td><td>–</td><td>Unified Layer</td></tr>
+<tr><td class="mono"><a href="../proxy/219.93.101.62-80/">219.93.101.62:80</a></td><td>HTTP</td><td>MY</td><td>3,580 ms</td><td>–</td><td>32 %</td><td>no</td><td>–</td><td>TM TECHNOLOGY SERVICES SDN BHD</td></tr>
+<tr><td class="mono"><a href="../proxy/77.242.177.57-3128/">77.242.177.57:3128</a></td><td>HTTP</td><td>IT</td><td>3,639 ms</td><td>–</td><td>73 %</td><td>no</td><td>–</td><td>CITTA&#x27; STUDI S.P.A.</td></tr>
+<tr><td class="mono"><a href="../proxy/80.246.16.3-3128/">80.246.16.3:3128</a></td><td>HTTP</td><td>RU</td><td>4,435 ms</td><td>–</td><td>4 %</td><td>no</td><td>–</td><td>PJSC MegaFon</td></tr>
+<tr><td class="mono"><a href="../proxy/165.99.56.7-8080/">165.99.56.7:8080</a></td><td>HTTP</td><td>ID</td><td>858 ms</td><td>–</td><td>10 %</td><td>yes</td><td>Amazon</td><td>PT TENGGARA MULTIMEDIA GEMILANG</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8082/">102.244.78.61:8082</a></td><td>HTTP</td><td>CM</td><td>973 ms</td><td>–</td><td>58 %</td><td>yes</td><td>Reddit</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8081/">102.244.78.61:8081</a></td><td>HTTP</td><td>CM</td><td>983 ms</td><td>–</td><td>61 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/84.55.46.85-8080/">84.55.46.85:8080</a></td><td>HTTP</td><td>LT</td><td>4,765 ms</td><td>–</td><td>73 %</td><td>no</td><td>–</td><td>UAB INIT</td></tr>
+<tr><td class="mono"><a href="../proxy/102.244.78.61-8086/">102.244.78.61:8086</a></td><td>HTTP</td><td>CM</td><td>1,004 ms</td><td>–</td><td>60 %</td><td>yes</td><td>Reddit, Discord</td><td>Orange Cameroun SA</td></tr>
+<tr><td class="mono"><a href="../proxy/196.1.93.10-80/">196.1.93.10:80</a></td><td>HTTP</td><td>SN</td><td>5,008 ms</td><td>–</td><td>64 %</td><td>no</td><td>–</td><td>Universite Cheikh Anta DIOP de DAKAR</td></tr>
+<tr><td class="mono"><a href="../proxy/45.87.140.155-8080/">45.87.140.155:8080</a></td><td>HTTP</td><td>RU</td><td>5,124 ms</td><td>–</td><td>3 %</td><td>no</td><td>–</td><td>Teraline Telecom Ltd</td></tr>
+<tr><td class="mono"><a href="../proxy/154.113.18.189-8085/">154.113.18.189:8085</a></td><td>HTTP</td><td>NG</td><td>5,390 ms</td><td>–</td><td>3 %</td><td>no</td><td>–</td><td>Main one Cable Company Nigeria Limited</td></tr>
+<tr><td class="mono"><a href="../proxy/94.183.188.227-3128/">94.183.188.227:3128</a></td><td>HTTP</td><td>FR</td><td>5,398 ms</td><td>–</td><td>6 %</td><td>no</td><td>–</td><td>CGI GLOBAL LIMITED</td></tr>
+<tr><td class="mono"><a href="../proxy/110.93.236.171-8080/">110.93.236.171:8080</a></td><td>HTTP</td><td>PK</td><td>5,414 ms</td><td>–</td><td>1 %</td><td>no</td><td>–</td><td>Trans World Enterprise Services (Private</td></tr>
+<tr><td class="mono"><a href="../proxy/198.244.254.77-3128/">198.244.254.77:3128</a></td><td>HTTP</td><td>GB</td><td>5,642 ms</td><td>–</td><td>64 %</td><td>no</td><td>–</td><td>OVH SAS</td></tr>
+<tr><td class="mono"><a href="../proxy/37.26.86.206-47464/">37.26.86.206:47464</a></td><td>HTTP</td><td>AL</td><td>5,657 ms</td><td>–</td><td>5 %</td><td>no</td><td>–</td><td>Albanian Telecommunications Union SH. P.</td></tr>
+<tr><td class="mono"><a href="../proxy/103.72.89.22-8097/">103.72.89.22:8097</a></td><td>HTTP</td><td>ID</td><td>5,709 ms</td><td>–</td><td>5 %</td><td>no</td><td>–</td><td>PT Insolikh Jaringan Multimedia</td></tr>
+<tr><td class="mono"><a href="../proxy/103.3.59.209-8080/">103.3.59.209:8080</a></td><td>HTTP</td><td>ID</td><td>5,787 ms</td><td>–</td><td>17 %</td><td>no</td><td>–</td><td>Indotrans Data, PT</td></tr>
+<tr><td class="mono"><a href="../proxy/79.59.124.55-8080/">79.59.124.55:8080</a></td><td>HTTP</td><td>IT</td><td>6,409 ms</td><td>–</td><td>4 %</td><td>no</td><td>–</td><td>Telecom Italia S.p.A.</td></tr>
+<tr><td class="mono"><a href="../proxy/104.168.133.113-3128/">104.168.133.113:3128</a></td><td>HTTP</td><td>US</td><td>3,126 ms</td><td>–</td><td>44 %</td><td>yes</td><td>–</td><td>HostPapa</td></tr>
+<tr><td class="mono"><a href="../proxy/191.103.219.225-48612/">191.103.219.225:48612</a></td><td>HTTP</td><td>CO</td><td>6,973 ms</td><td>–</td><td>7 %</td><td>no</td><td>–</td><td>EPM Telecomunicaciones S.A. E.S.P.</td></tr>
+<tr><td class="mono"><a href="../proxy/34.65.99.32-3128/">34.65.99.32:3128</a></td><td>HTTP</td><td>CH</td><td>1,934 ms</td><td>15 KB/s</td><td>15 %</td><td>yes</td><td>Google, Reddit, TikTok, Discord</td><td>Google LLC</td></tr>
+<tr><td class="mono"><a href="../proxy/103.145.34.10-55443/">103.145.34.10:55443</a></td><td>HTTP</td><td>ID</td><td>4,959 ms</td><td>–</td><td>4 %</td><td>yes</td><td>Google</td><td>PT Lintas Data Multimedia</td></tr>
+<tr><td class="mono"><a href="../proxy/207.180.254.198-8080/">207.180.254.198:8080</a></td><td>HTTP</td><td>DE</td><td>9,386 ms</td><td>–</td><td>46 %</td><td>no</td><td>–</td><td>Contabo GmbH</td></tr>
+<tr><td class="mono"><a href="../proxy/78.157.46.76-8090/">78.157.46.76:8090</a></td><td>HTTP</td><td>IR</td><td>5,856 ms</td><td>–</td><td>5 %</td><td>yes</td><td>–</td><td>Dade Samane Fanava Company (PJS)</td></tr>
+<tr><td class="mono"><a href="../proxy/154.113.18.189-1080/">154.113.18.189:1080</a></td><td>HTTP</td><td>NG</td><td>9,827 ms</td><td>–</td><td>2 %</td><td>no</td><td>–</td><td>Main one Cable Company Nigeria Limited</td></tr></tbody></table></div>
+  <section class="use"><h2>In the terminal or in code</h2><pre class="mono">pipx install proxy-scraper-cli
+proxy-scraper --pick 5 --types http
+curl -x "$(proxy-scraper --pick --types http --https-only)" https://api.ipify.org</pre><p class="note">--pick takes proxies from the same hourly list in about half a second. From Python: <code>live_proxies()</code>, see the <a href="https://github.com/maximilianfeix/proxy-scraper#from-python">README</a>.</p></section>
+  <section class="faq"><h2>Questions</h2><h3>How many free HTTP proxies work right now?</h3><p>202 passed every check in the last run (05 Dec 2026, 17:27 UTC): a basic check, a second request to another site and a content check. 42 of them tunnel HTTPS with verified TLS to one test host, and 22 were on the list in 90 % or more of this week&#x27;s runs. The list is checked again about every hour.</p><h3>Which free HTTP proxies get through to Google?</h3><p>In the last check, 11 of them got through to Google search without a captcha. The site check also tries Reddit, Amazon, Instagram, TikTok and Discord – the full list on the website can be filtered by it.</p><h3>How do I get working HTTP proxies in code or the terminal?</h3><p>Without installing anything, download proxies.txt from this page. With the tool: pipx install proxy-scraper-cli, then proxy-scraper --pick 5 --types http prints five from the hourly list. From Python, live_proxies() takes the same filters.</p></section>
+  <nav aria-label="More lists"><h2>By protocol</h2><ul><li><a href="../http/" aria-current="page">HTTP (202)</a></li><li><a href="../socks4/">SOCKS4 (169)</a></li><li><a href="../socks5/">SOCKS5 (127)</a></li><li><a href="../https/">HTTPS (195)</a></li><li><a href="../elite/">elite (442)</a></li></ul></nav><nav aria-label="By country"><h2>By country</h2><ul><li><a href="../country/us/">United States (111)</a></li><li><a href="../country/id/">Indonesia (36)</a></li><li><a href="../country/ru/">Russia (32)</a></li><li><a href="../country/cn/">China (23)</a></li><li><a href="../country/br/">Brazil (17)</a></li><li><a href="../country/bd/">Bangladesh (15)</a></li><li><a href="../country/nl/">Netherlands (12)</a></li><li><a href="../country/kr/">South Korea (12)</a></li><li><a href="../country/kh/">Cambodia (10)</a></li><li><a href="../country/hk/">Hong Kong (9)</a></li><li><a href="../country/de/">Germany (8)</a></li><li><a href="../country/in/">India (8)</a></li><li><a href="../country/pk/">Pakistan (8)</a></li><li><a href="../country/th/">Thailand (8)</a></li><li><a href="../country/fr/">France (7)</a></li><li><a href="../country/ar/">Argentina (5)</a></li><li><a href="../country/at/">Austria (5)</a></li><li><a href="../country/co/">Colombia (5)</a></li><li><a href="../country/ir/">Iran (5)</a></li><li><a href="../country/jp/">Japan (5)</a></li><li><a href="../country/np/">Nepal (5)</a></li><li><a href="../country/pl/">Poland (5)</a></li><li><a href="../country/sg/">Singapore (5)</a></li><li><a href="../country/tr/">Turkey (5)</a></li><li><a href="../country/ua/">Ukraine (5)</a></li><li><a href="../country/it/">Italy (4)</a></li><li><a href="../country/ke/">Kenya (4)</a></li><li><a href="../country/lv/">Latvia (4)</a></li><li><a href="../country/tw/">Taiwan (4)</a></li><li><a href="../country/gb/">United Kingdom (4)</a></li><li><a href="../country/vn/">Vietnam (4)</a></li><li><a href="../country/lt/">Lithuania (3)</a></li><li><a href="../country/sn/">Senegal (3)</a></li><li><a href="../country/es/">Spain (3)</a></li><li><a href="../country/al/">Albania (2)</a></li><li><a href="../country/au/">Australia (2)</a></li><li><a href="../country/ec/">Ecuador (2)</a></li><li><a href="../country/fi/">Finland (2)</a></li><li><a href="../country/gr/">Greece (2)</a></li><li><a href="../country/hu/">Hungary (2)</a></li><li><a href="../country/my/">Malaysia (2)</a></li><li><a href="../country/mx/">Mexico (2)</a></li><li><a href="../country/ng/">Nigeria (2)</a></li><li><a href="../country/py/">Paraguay (2)</a></li><li><a href="../country/ph/">Philippines (2)</a></li><li><a href="../country/sa/">Saudi Arabia (2)</a></li><li><a href="../country/za/">South Africa (2)</a></li><li><a href="../country/se/">Sweden (2)</a></li><li><a href="../country/ch/">Switzerland (2)</a></li><li><a href="../country/bg/">Bulgaria (1)</a></li><li><a href="../country/cl/">Chile (1)</a></li><li><a href="../country/hr/">Croatia (1)</a></li><li><a href="../country/cz/">Czechia (1)</a></li><li><a href="../country/dk/">Denmark (1)</a></li><li><a href="../country/ee/">Estonia (1)</a></li><li><a href="../country/gh/">Ghana (1)</a></li><li><a href="../country/hn/">Honduras (1)</a></li><li><a href="../country/kz/">Kazakhstan (1)</a></li><li><a href="../country/mo/">Macao (1)</a></li><li><a href="../country/nz/">New Zealand (1)</a></li><li><a href="../country/pe/">Peru (1)</a></li><li><a href="../country/ro/">Romania (1)</a></li><li><a href="../country/rs/">Serbia (1)</a></li><li><a href="../country/sk/">Slovakia (1)</a></li><li><a href="../country/sy/">Syria (1)</a></li></ul></nav>
+  <footer>
+    <span>Free proxies are run by strangers. Never send passwords or personal data through them.</span>
+    <span>Collected and checked by <a href="https://github.com/maximilianfeix/proxy-scraper">proxy-scraper</a>, open source, MIT licensed.</span>
+    <span><a href="../legal.html">Impressum</a> · <a href="../legal.html#datenschutz">Datenschutz</a> ·
+    <a href="../legal.html#entfernen">Remove an address</a></span>
+  </footer>
+</div>
+</body>
+</html>

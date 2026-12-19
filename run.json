@@ -1,0 +1,94 @@
+{
+ "schema": 1,
+ "version": "1.34.0",
+ "started": "2026-12-19T21:21:49+00:00",
+ "finished": "2026-12-19T21:27:18+00:00",
+ "targets": {
+  "basic": "checkip.amazonaws.com",
+  "basic_switches": [],
+  "confirm": "httpbin.org",
+  "content_reference": true,
+  "confirm_fallback": "ipv4.icanhazip.com",
+  "content_fallback": "example.com"
+ },
+ "candidates": 150000,
+ "checked": 150000,
+ "not_checked": 0,
+ "no_verdict_local": 0,
+ "stopped": null,
+ "working": 1065,
+ "kept": 1065,
+ "checks": {
+  "basic": {
+   "passed": 5443,
+   "failed:bad_status": 7963,
+   "failed:connect_failed": 1645,
+   "failed:connect_refused": 11207,
+   "failed:connect_timeout": 58420,
+   "failed:connection_closed": 2679,
+   "failed:handshake_refused": 5805,
+   "failed:invalid_response": 695,
+   "failed:known_unreachable": 43531,
+   "failed:no_answer": 5381,
+   "failed:own_ip_exposed": 1386,
+   "failed:private_exit_ip": 24,
+   "failed:timeout": 5821
+  },
+  "confirm": {
+   "failed:bad_status": 28,
+   "failed:connect_refused": 6,
+   "failed:connect_timeout": 1302,
+   "failed:connection_closed": 72,
+   "failed:exit_ip_mismatch": 33,
+   "failed:handshake_refused": 78,
+   "failed:invalid_response": 1442,
+   "failed:no_answer": 102,
+   "failed:timeout": 30,
+   "passed": 2389
+  },
+  "content": {
+   "failed:content_mismatch": 1324,
+   "passed": 765,
+   "unavailable:bad_status": 16,
+   "unavailable:connect_refused": 6,
+   "unavailable:connect_timeout": 240,
+   "unavailable:connection_closed": 10,
+   "unavailable:handshake_refused": 18,
+   "unavailable:no_answer": 3,
+   "unavailable:timeout": 7
+  },
+  "fallback": {
+   "failed:bad_status": 1,
+   "failed:connect_failed": 2,
+   "failed:connect_timeout": 1410,
+   "failed:connection_closed": 3859,
+   "failed:handshake_refused": 3371,
+   "failed:invalid_response": 134,
+   "failed:known_unreachable": 795,
+   "failed:no_answer": 48,
+   "failed:private_exit_ip": 1,
+   "failed:timeout": 3152,
+   "passed": 39
+  },
+  "https": {
+   "failed:connect_refused": 24,
+   "failed:connection_closed": 62,
+   "failed:timeout": 439,
+   "failed:tls_certificate_invalid": 49,
+   "failed:tunnel_refused": 117,
+   "passed": 374
+  },
+  "second_chance": {
+   "failed": 1801,
+   "passed": 409
+  }
+ },
+ "fallback": {
+  "tried": 12812,
+  "found": 39
+ },
+ "changed_pages": {
+  "with_script_tag": 27,
+  "without_script_tag": 1297
+ }
+}

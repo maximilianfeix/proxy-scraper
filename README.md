@@ -20,6 +20,8 @@
 [![Stars](https://img.shields.io/github/stars/maximilianfeix/proxy-scraper?style=flat-square&color=D4F77A&labelColor=121113)](https://github.com/maximilianfeix/proxy-scraper/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-D4F77A?style=flat-square&labelColor=121113)](LICENSE)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-maximilianfeix-proxy-scraper-675d5bda/badge.svg)](https://www.tensorblock.co/mcp/servers/github-maximilianfeix-proxy-scraper-675d5bda)
+
 **English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 [Website](https://proxy-scraper.de/) · [Benchmark](https://proxy-scraper.de/benchmark/) · [All lists](#live-list) · [Install](#install) · [Python API](#from-python) · [For AI agents](#mcp) · [Proxy server](#proxy-server) · [Discord bot](#discord-bot) · [All docs](docs/README.md)

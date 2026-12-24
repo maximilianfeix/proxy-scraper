@@ -396,7 +396,7 @@ class RotatingServer:
                 writer.write(first_in)
                 await writer.drain()
             _, received = await asyncio.gather(
-                self._pipe(reader, up_writer, up=True) if upload is None
+                self._pipe(reader, up_writer, up=True, close_on_client_eof=True) if upload is None
                 else self._send_body(reader, up_writer, upload),
                 # without a first response up front (streamed body) watch for a 407 from the proxy here
                 self._pipe(up_reader, writer, up=False, reject_proxy_auth=not first_in),
@@ -527,11 +527,14 @@ class RotatingServer:
                 await writer.drain()
         return total
 
-    async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False) -> int:
+    async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False,
+                    close_on_client_eof: bool = False) -> int:
         """Pass data through until one side stops; returns the number of bytes.
 
         reject_proxy_auth: if the final response is a 407 (also after 100 Continue), the client gets
-        a 502 instead and -1 is returned (the proxy counts as failed)."""
+        a 502 instead and -1 is returned (the proxy counts as failed).
+        close_on_client_eof: close the upstream writer when a tunnel client closes so a silently
+        dead upstream cannot pin the handler and its client slot forever."""
         total = 0
         screen = ResponseScreen() if reject_proxy_auth else None
         try:
@@ -570,6 +573,8 @@ class RotatingServer:
             try:
                 writer.write_eof()
             except (OSError, RuntimeError, AttributeError):
+                writer.close()
+            if close_on_client_eof:
                 writer.close()
         return total
 

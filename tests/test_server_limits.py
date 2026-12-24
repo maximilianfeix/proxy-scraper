@@ -215,6 +215,48 @@ def test_cancellation_releases_the_upstream(phase, tunnel, how):
     assert asyncio.run(go()) == (0, 0, 0)
 
 
+def silent_after_first_answer():
+    async def handler(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        await writer.drain()
+        await reader.read(65536)
+        writer.write(b"\x16\x03\x03\x00\x04helo")
+        await writer.drain()
+        try:
+            await asyncio.sleep(60)
+        finally:
+            writer.close()
+    return handler
+
+
+def test_client_closing_tunnel_frees_slot_when_upstream_stays_silent():
+    """A free proxy that accepts CONNECT, replies once and then goes silent without closing must not
+    leak the client slot once the client closes its end."""
+    async def go():
+        proxy_srv, proxy_port = await serve(silent_after_first_answer())
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=1)
+        await rotating.start()
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"CONNECT 127.0.0.1:443 HTTP/1.1\r\n\r\n")
+            await writer.drain()
+            await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 2)
+            writer.write(b"\x16\x03\x01\x00\x05hello")
+            await writer.drain()
+            first = await asyncio.wait_for(reader.read(65536), 2)
+            assert first == b"\x16\x03\x03\x00\x04helo"
+            writer.close()
+            await writer.wait_closed()
+            await settle(rotating, timeout=1)
+            return len(rotating._handlers), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (0, 0)
+
+
 # ------------------------------------------------------------------ interim responses
 
 def test_response_screen_caps_the_number_of_interim_responses():

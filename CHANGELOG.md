@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.34.1] – 2026-12-27
+
 ### Fixed
 - **The rotating server no longer fills up with dead connections.** When a free proxy went silent without closing and the client then left, the connection kept its client slot forever; after 1,024 of them every request got `503 too-many-clients` until a restart. Now `--timeout` seconds without a byte from the proxy end the connection once the client has closed its side, for tunnels and plain HTTP. A client that only closes its sending side still gets the rest of the answer (#400, #404, thanks @asad-haider and @XorDu)
 
@@ -13,6 +15,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Changed
 - **The website loads its fonts and scripts from itself.** Geist and Geist Mono came from Google Fonts, the map scripts (d3-array, d3-geo, topojson-client, the world outlines) and Lenis from jsDelivr, so every visit sent the visitor's IP address to Google and jsDelivr. The same files, unchanged from their npm packages and with the same SRI hashes, are now served from `vendor/` (licenses in `vendor/LICENSES.txt`)
+- Tsprnay/Proxy-lists moved to an address of its own; its four lists are read from there (#405, thanks @Tsprnay)
 - The README's disclaimer is a short "Legal and acceptable use" section
 
 ## [1.34.0] – 2026-11-12
@@ -483,7 +486,8 @@ First public version.
 - Results as txt, json and csv under `results/`
 - Live dashboard in the terminal
 
-[Unreleased]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.34.0...HEAD
+[Unreleased]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.34.1...HEAD
+[1.34.1]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.34.0...v1.34.1
 [1.34.0]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.33.1...v1.34.0
 [1.33.1]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.33.0...v1.33.1
 [1.33.0]: https://github.com/maximilianfeix/proxy-scraper/compare/v1.32.1...v1.33.0

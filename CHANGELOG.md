@@ -4,6 +4,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+- **The rotating server no longer fills up with dead connections.** When a free proxy went silent without closing and the client then left, the connection kept its client slot forever; after 1,024 of them every request got `503 too-many-clients` until a restart. Now `--timeout` seconds without a byte from the proxy end the connection once the client has closed its side, for tunnels and plain HTTP. A client that only closes its sending side still gets the rest of the answer (#400, #404, thanks @asad-haider and @XorDu)
+
 ### Added
 - **Remove an address from the lists.** An IP address or network in `removed.txt` is left out of every published list, the website (including the page of a proxy that is no longer listed) and the free-proxy-list mirror from the next hourly run on; the proxy's own address and its exit IP both count. A malformed line stops the publish step instead of publishing the address. Requests come in by email or through a new issue form (`Remove my IP address`)
 - proxy-scraper.de has an Impressum and a privacy policy (`legal.html`), linked from the footer of every page

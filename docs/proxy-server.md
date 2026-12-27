@@ -36,7 +36,7 @@ The server marks its own answers with an `X-Proxy-Scraper` header, so you can te
 | `408` | `request-timeout` | your client stopped sending the request body (no progress for `--timeout` seconds) |
 | `503` | `too-many-clients` | more than 1,024 clients at once (`RotatingServer(max_clients=…)` in Python); comes with `Retry-After: 1` |
 
-Limits: a client has `--timeout` seconds for its first byte and again for the rest of the request head, a request body has to make progress within `--timeout` per read, and a proxy may send at most 8 interim answers (`100 Continue`, `103 Early Hints`, 64 KiB in total) before its real one. Established `CONNECT` and SOCKS tunnels have no idle or lifetime limit – a WebSocket or a long download stays open as long as both sides want.
+Limits: a client has `--timeout` seconds for its first byte and again for the rest of the request head, a request body has to make progress within `--timeout` per read, and a proxy may send at most 8 interim answers (`100 Continue`, `103 Early Hints`, 64 KiB in total) before its real one. Established `CONNECT` and SOCKS tunnels have no idle or lifetime limit – a WebSocket or a long download stays open as long as both sides want. Once the client has closed its side, the proxy may finish its answer, but `--timeout` seconds without a byte from it end the connection.
 
 **Live dashboard:** open `http://127.0.0.1:8899/__proxy-scraper/` in a browser – the pool, success rate, traffic, a live chart of requests, countries, the best proxies and the latest connections, refreshed every two seconds. It needs nothing from the internet, and `--serve-password` protects it like the rest.
 

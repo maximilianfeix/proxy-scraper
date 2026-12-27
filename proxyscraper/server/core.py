@@ -13,7 +13,7 @@ import contextlib
 import time
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Deque, Dict, Optional, Set, Tuple
+from typing import Deque, Dict, List, Optional, Set, Tuple
 
 from ..handshake import parse_endpoint, with_proxy_auth
 from . import api
@@ -395,12 +395,11 @@ class RotatingServer:
             if first_in:
                 writer.write(first_in)
                 await writer.drain()
-            _, received = await asyncio.gather(
-                self._pipe(reader, up_writer, up=True, close_on_client_eof=True) if upload is None
-                else self._send_body(reader, up_writer, upload),
-                # without a first response up front (streamed body) watch for a 407 from the proxy here
-                self._pipe(up_reader, writer, up=False, reject_proxy_auth=not first_in),
-            )
+            moved = [0]  # bytes that came down so far – tells _client_side whether the upstream is still sending
+            # without a first response up front (streamed body) watch for a 407 from the proxy here
+            down = asyncio.ensure_future(
+                self._pipe(up_reader, writer, up=False, reject_proxy_auth=not first_in, moved=moved))
+            _, received = await asyncio.gather(self._client_side(reader, up_writer, upload, down, moved), down)
         finally:
             self._release(entry, up_writer)
         if not first_in:
@@ -527,14 +526,48 @@ class RotatingServer:
                 await writer.drain()
         return total
 
+    async def _client_side(self, reader, up_writer, upload, down, moved) -> None:
+        """Pass the client's data up. Once the client is done sending, the upstream may finish its answer, but a
+        full timeout without a byte from it ends the relay.
+
+        An end of file from the client doesn't say whether it left or only closed its sending side and still
+        reads (a half-close), so the upstream isn't cut off right away. Without the limit a proxy that dies
+        silently would hold the client slot forever."""
+        if upload is None:
+            await self._pipe(reader, up_writer, up=True)
+        else:
+            await self._send_body(reader, up_writer, upload)
+            await self._until_client_done(reader, down)
+        while not down.done():
+            seen = moved[0]
+            await asyncio.wait({down}, timeout=self.timeout)
+            if moved[0] == seen:
+                break
+        if not down.done():
+            up_writer.transport.abort()  # close() would wait for unsent data the proxy may never take
+
+    @staticmethod
+    async def _until_client_done(reader, down) -> None:
+        """Wait until the client stops sending or the answer is through. What the client sends after its one
+        request is dropped."""
+        async def drop() -> None:
+            with contextlib.suppress(*HANG_UP):
+                while await reader.read(65536):
+                    pass
+
+        dropping = asyncio.ensure_future(drop())
+        try:
+            await asyncio.wait({dropping, down}, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            dropping.cancel()
+
     async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False,
-                    close_on_client_eof: bool = False) -> int:
+                    moved: Optional[List[int]] = None) -> int:
         """Pass data through until one side stops; returns the number of bytes.
 
         reject_proxy_auth: if the final response is a 407 (also after 100 Continue), the client gets
         a 502 instead and -1 is returned (the proxy counts as failed).
-        close_on_client_eof: close the upstream writer when a tunnel client closes so a silently
-        dead upstream cannot pin the handler and its client slot forever."""
+        moved: its first item counts the bytes while they pass, for _client_side."""
         total = 0
         screen = ResponseScreen() if reject_proxy_auth else None
         try:
@@ -555,6 +588,8 @@ class RotatingServer:
                     if not data:
                         continue
                 total += len(data)
+                if moved is not None:
+                    moved[0] += len(data)
                 if up:
                     self.stats.bytes_up += len(data)
                 else:
@@ -573,8 +608,6 @@ class RotatingServer:
             try:
                 writer.write_eof()
             except (OSError, RuntimeError, AttributeError):
-                writer.close()
-            if close_on_client_eof:
                 writer.close()
         return total
 

@@ -215,6 +215,119 @@ def test_cancellation_releases_the_upstream(phase, tunnel, how):
     assert asyncio.run(go()) == (0, 0, 0)
 
 
+def silent_after_first_answer():
+    async def handler(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        await writer.drain()
+        await reader.read(65536)
+        writer.write(b"\x16\x03\x03\x00\x04helo")
+        await writer.drain()
+        try:
+            await asyncio.sleep(60)
+        finally:
+            writer.close()
+    return handler
+
+
+def test_client_closing_tunnel_frees_slot_when_upstream_stays_silent():
+    """A free proxy that accepts CONNECT, replies once and then goes silent without closing must not
+    leak the client slot once the client closes its end."""
+    async def go():
+        proxy_srv, proxy_port = await serve(silent_after_first_answer())
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=0.5)
+        await rotating.start()
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"CONNECT 127.0.0.1:443 HTTP/1.1\r\n\r\n")
+            await writer.drain()
+            await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 2)
+            writer.write(b"\x16\x03\x01\x00\x05hello")
+            await writer.drain()
+            first = await asyncio.wait_for(reader.read(65536), 2)
+            assert first == b"\x16\x03\x03\x00\x04helo"
+            writer.close()
+            await writer.wait_closed()
+            await settle(rotating)
+            return len(rotating._handlers), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (0, 0)
+
+
+def test_client_leaving_a_plain_http_answer_frees_slot_when_upstream_stays_silent():
+    """The same for http:// requests: the proxy stops in the middle of the answer, then the client leaves."""
+    async def stops_half_way(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\npart")
+        await writer.drain()
+        try:
+            await asyncio.sleep(60)
+        finally:
+            writer.close()
+
+    async def go():
+        proxy_srv, proxy_port = await serve(stops_half_way)
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=0.3)
+        await rotating.start()
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"GET http://127.0.0.1:9/x HTTP/1.1\r\nHost: 127.0.0.1:9\r\n\r\n")
+            await asyncio.wait_for(reader.readuntil(b"part"), 2)
+            await asyncio.sleep(0.8)  # the client is still there: a slow answer isn't cut off
+            waiting = rotating.stats.active
+            writer.close()
+            await settle(rotating)
+            return waiting, len(rotating._handlers), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (1, 0, 0)
+
+
+def test_half_closed_tunnel_still_gets_the_whole_answer():
+    """A client that only closes its sending side (nc -N, for example) still reads: an answer that keeps coming
+    arrives completely, also when it takes longer than the timeout in total."""
+    chunks = 6
+
+    async def answers_after_eof(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        await reader.read(65536)
+        writer.write(b"first")
+        await writer.drain()
+        await reader.read()  # until the client's end of file
+        for _ in range(chunks):
+            await asyncio.sleep(0.2)
+            writer.write(b"x" * 10_000)
+            await writer.drain()
+        writer.close()
+
+    async def go():
+        proxy_srv, proxy_port = await serve(answers_after_eof)
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=0.8)
+        await rotating.start()
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"CONNECT 127.0.0.1:22 HTTP/1.1\r\n\r\n")
+            await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 2)
+            writer.write(b"hello")
+            await asyncio.wait_for(reader.readexactly(5), 2)
+            writer.write_eof()
+            rest = await asyncio.wait_for(reader.read(), 5)
+            writer.close()
+            await settle(rotating)
+            return len(rest), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (chunks * 10_000, 0)
+
+
 # ------------------------------------------------------------------ interim responses
 
 def test_response_screen_caps_the_number_of_interim_responses():

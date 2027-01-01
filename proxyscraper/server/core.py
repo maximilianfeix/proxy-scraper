@@ -62,23 +62,26 @@ HEAD_LIMIT = 64 * 1024
 HANG_UP = (ConnectionError, OSError, RuntimeError)
 
 
-TCP_OPEN = (1, 8)  # ESTABLISHED, CLOSE_WAIT (the client only closed its sending side): TCP_INFO states
+TCP_ESTABLISHED, TCP_CLOSE_WAIT = 1, 8  # TCP_INFO states; CLOSE_WAIT: the client's FIN came, our side is open
 
 
-def client_has_reset(writer) -> bool:
-    """True if the client's connection was reset or has gone, asked of the kernel: the stream isn't read while
-    an upload is stalled, and the socket still holds the client's data in front of the reset. Only Linux tells
-    (TCP_INFO); elsewhere the answer is always False."""
+def client_state(writer) -> str:
+    """What the client's connection looks like, asked of the kernel: the stream isn't read while an upload is
+    stalled, and the socket still holds the client's data in front of a FIN or a reset. "gone" (reset or
+    closed), "finished" (FIN received, data may still be queued) or "open". Only Linux tells (TCP_INFO);
+    elsewhere the answer is always "open" and a stalled upload stays as it was."""
     if writer.transport.is_closing():
-        return True
+        return "gone"
     sock = writer.get_extra_info("socket")
     if sock is None or not hasattr(socket, "TCP_INFO"):
-        return False
+        return "open"
     try:
         state = sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_INFO, 1)[0]
     except OSError:
-        return False
-    return state not in TCP_OPEN
+        return "open"
+    if state == TCP_ESTABLISHED:
+        return "open"
+    return "finished" if state == TCP_CLOSE_WAIT else "gone"
 
 
 @dataclass
@@ -554,7 +557,7 @@ class RotatingServer:
         reads (a half-close), so the upstream isn't cut off right away. Without the limit a proxy that dies
         silently would hold the client slot forever."""
         if upload is None:
-            await self._pipe(reader, up_writer, up=True, client=client)
+            await self._pipe(reader, up_writer, up=True, client=client, answered=moved)
         else:
             await self._send_body(reader, up_writer, upload)
             await self._until_client_done(reader, down)
@@ -581,26 +584,31 @@ class RotatingServer:
         finally:
             dropping.cancel()
 
-    async def _drain_up(self, writer, client) -> None:
+    async def _drain_up(self, writer, client, answered) -> None:
         """drain() towards the proxy. A proxy that has stopped reading can hold it for good, and nothing is read
         from the client meanwhile, so each stall of a full timeout checks whether the client is still there.
-        A tunnel that is merely paused stays open without a limit."""
+        A reset ends the upload at once. A FIN counts as the client's end of file, as in _client_side: a full
+        timeout without a byte from the upstream (answered[0]) ends it. A client that is still connected
+        keeps a paused tunnel open without a limit."""
         while True:
+            seen = answered[0]
             try:
                 await asyncio.wait_for(writer.drain(), self.timeout)
                 return
             except asyncio.TimeoutError:
-                if client_has_reset(client):
+                state = client_state(client)
+                if state == "gone" or (state == "finished" and answered[0] == seen):
                     raise ConnectionResetError("client left during an upload") from None
 
     async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False,
-                    moved: Optional[List[int]] = None, client=None) -> int:
+                    moved: Optional[List[int]] = None, client=None, answered=None) -> int:
         """Pass data through until one side stops; returns the number of bytes.
 
         reject_proxy_auth: if the final response is a 407 (also after 100 Continue), the client gets
         a 502 instead and -1 is returned (the proxy counts as failed).
         moved: its first item counts the bytes while they pass, for _client_side.
-        client: with up=True the client's writer, to notice a client that leaves while the upload is stalled."""
+        client: with up=True the client's writer, to notice a client that leaves while the upload is stalled;
+        answered: the downstream byte counter (_client_side's moved) that goes with it."""
         total = 0
         screen = ResponseScreen() if reject_proxy_auth else None
         try:
@@ -631,7 +639,7 @@ class RotatingServer:
                 if client is None:
                     await writer.drain()
                 else:
-                    await self._drain_up(writer, client)
+                    await self._drain_up(writer, client, answered)
         except (*HANG_UP, asyncio.TimeoutError):
             # one side hung up – that normally ends the relay just fine. But if no final response came yet
             # (the upstream aborts with an RST, for example, because our body sat unread in its buffer),

@@ -3,6 +3,9 @@ responses must not tie up handlers or proxy reservations."""
 
 import asyncio
 import base64
+import socket
+import struct
+import sys
 
 import pytest
 
@@ -383,3 +386,74 @@ def test_endless_interim_responses_end_in_502(delay):
     answer, pool = asyncio.run(go())
     assert answer.startswith(b"HTTP/1.1 502")
     assert pool.entries[0].fail == 1 and pool.entries[0].active == 0
+
+
+@pytest.mark.skipif(not (sys.platform.startswith("linux") and hasattr(socket, "TCP_INFO")),
+                    reason="the client's state is only asked of the kernel on Linux")
+@pytest.mark.parametrize("leave", ["reset", "close"])
+def test_client_leaving_an_upload_frees_slot_when_the_proxy_stops_reading(leave):
+    """A free proxy that accepts CONNECT and then stops reading stalls the upload in drain(); the client
+    slot must still come back once the client leaves, with a reset or with a plain close (FIN)."""
+    async def stops_reading(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        await writer.drain()
+        await reader.read(65536)
+        writer.write(b"\x16\x03\x03\x00\x04helo")
+        await writer.drain()
+        try:
+            await asyncio.sleep(60)
+        finally:
+            writer.close()
+
+    async def go():
+        # a small fixed receive buffer (no auto-tuning) keeps the proxy's side of the path small, so the
+        # upload stalls long before the client's own socket is full and its FIN can still get through
+        small = socket.socket()
+        small.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
+        small.bind(("127.0.0.1", 0))
+        proxy_srv = await asyncio.start_server(stops_reading, sock=small)
+        proxy_port = small.getsockname()[1]
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=0.5)
+        await rotating.start()
+        rotating._server.sockets[0].setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 262144)  # fixed, room to spare
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"CONNECT 127.0.0.1:443 HTTP/1.1\r\n\r\n")
+            await writer.drain()
+            await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 2)
+            writer.write(b"\x16\x03\x01\x00\x05hello")
+            await asyncio.wait_for(reader.read(65536), 2)
+            if leave == "reset":
+                for _ in range(512):  # far more than all the socket buffers on the way hold
+                    writer.write(b"x" * 65536)
+                    try:
+                        await asyncio.wait_for(writer.drain(), 0.3)
+                    except asyncio.TimeoutError:
+                        break
+            else:
+                # send only until the proxy side is full: what follows then still fits in the socket the
+                # proxy server reads the client from, so the FIN gets through behind the data
+                idle = 0
+                while idle < 5:
+                    seen = rotating.stats.bytes_up
+                    writer.write(b"x" * 32768)
+                    await asyncio.wait_for(writer.drain(), 2)
+                    await asyncio.sleep(0.02)
+                    idle = idle + 1 if rotating.stats.bytes_up == seen else 0
+            await asyncio.sleep(1.5)  # more than the timeout: a paused tunnel stays open
+            assert rotating.stats.active == 1
+            if leave == "reset":  # like a crashed client
+                sock = writer.get_extra_info("socket")
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+                writer.transport.abort()
+            else:  # like a client that gave up and closed normally: its FIN sits behind the data in the socket
+                writer.close()
+            await asyncio.sleep(2.5)
+            await settle(rotating)
+            return len(rotating._handlers), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (0, 0)

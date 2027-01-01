@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import socket
 import time
 from collections import deque
 from dataclasses import dataclass, field
@@ -59,6 +60,25 @@ HEAD_LIMIT = 64 * 1024
 # one side of a relay hung up. uvloop reports a write to a closed connection as RuntimeError ("the handler is
 # closed"), the standard loop as ConnectionError – both mean the same here, only caught where we write.
 HANG_UP = (ConnectionError, OSError, RuntimeError)
+
+
+TCP_OPEN = (1, 8)  # ESTABLISHED, CLOSE_WAIT (the client only closed its sending side): TCP_INFO states
+
+
+def client_has_reset(writer) -> bool:
+    """True if the client's connection was reset or has gone, asked of the kernel: the stream isn't read while
+    an upload is stalled, and the socket still holds the client's data in front of the reset. Only Linux tells
+    (TCP_INFO); elsewhere the answer is always False."""
+    if writer.transport.is_closing():
+        return True
+    sock = writer.get_extra_info("socket")
+    if sock is None or not hasattr(socket, "TCP_INFO"):
+        return False
+    try:
+        state = sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_INFO, 1)[0]
+    except OSError:
+        return False
+    return state not in TCP_OPEN
 
 
 @dataclass
@@ -399,7 +419,7 @@ class RotatingServer:
             # without a first response up front (streamed body) watch for a 407 from the proxy here
             down = asyncio.ensure_future(
                 self._pipe(up_reader, writer, up=False, reject_proxy_auth=not first_in, moved=moved))
-            _, received = await asyncio.gather(self._client_side(reader, up_writer, upload, down, moved), down)
+            _, received = await asyncio.gather(self._client_side(reader, up_writer, upload, down, moved, writer), down)
         finally:
             self._release(entry, up_writer)
         if not first_in:
@@ -526,7 +546,7 @@ class RotatingServer:
                 await writer.drain()
         return total
 
-    async def _client_side(self, reader, up_writer, upload, down, moved) -> None:
+    async def _client_side(self, reader, up_writer, upload, down, moved, client=None) -> None:
         """Pass the client's data up. Once the client is done sending, the upstream may finish its answer, but a
         full timeout without a byte from it ends the relay.
 
@@ -534,7 +554,7 @@ class RotatingServer:
         reads (a half-close), so the upstream isn't cut off right away. Without the limit a proxy that dies
         silently would hold the client slot forever."""
         if upload is None:
-            await self._pipe(reader, up_writer, up=True)
+            await self._pipe(reader, up_writer, up=True, client=client)
         else:
             await self._send_body(reader, up_writer, upload)
             await self._until_client_done(reader, down)
@@ -561,13 +581,26 @@ class RotatingServer:
         finally:
             dropping.cancel()
 
+    async def _drain_up(self, writer, client) -> None:
+        """drain() towards the proxy. A proxy that has stopped reading can hold it for good, and nothing is read
+        from the client meanwhile, so each stall of a full timeout checks whether the client is still there.
+        A tunnel that is merely paused stays open without a limit."""
+        while True:
+            try:
+                await asyncio.wait_for(writer.drain(), self.timeout)
+                return
+            except asyncio.TimeoutError:
+                if client_has_reset(client):
+                    raise ConnectionResetError("client left during an upload") from None
+
     async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False,
-                    moved: Optional[List[int]] = None) -> int:
+                    moved: Optional[List[int]] = None, client=None) -> int:
         """Pass data through until one side stops; returns the number of bytes.
 
         reject_proxy_auth: if the final response is a 407 (also after 100 Continue), the client gets
         a 502 instead and -1 is returned (the proxy counts as failed).
-        moved: its first item counts the bytes while they pass, for _client_side."""
+        moved: its first item counts the bytes while they pass, for _client_side.
+        client: with up=True the client's writer, to notice a client that leaves while the upload is stalled."""
         total = 0
         screen = ResponseScreen() if reject_proxy_auth else None
         try:
@@ -595,7 +628,10 @@ class RotatingServer:
                 else:
                     self.stats.bytes_down += len(data)
                 writer.write(data)
-                await writer.drain()
+                if client is None:
+                    await writer.drain()
+                else:
+                    await self._drain_up(writer, client)
         except (*HANG_UP, asyncio.TimeoutError):
             # one side hung up – that normally ends the relay just fine. But if no final response came yet
             # (the upstream aborts with an RST, for example, because our body sat unread in its buffer),

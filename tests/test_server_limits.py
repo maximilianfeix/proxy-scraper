@@ -3,6 +3,8 @@ responses must not tie up handlers or proxy reservations."""
 
 import asyncio
 import base64
+import socket
+import struct
 
 import pytest
 
@@ -383,3 +385,50 @@ def test_endless_interim_responses_end_in_502(delay):
     answer, pool = asyncio.run(go())
     assert answer.startswith(b"HTTP/1.1 502")
     assert pool.entries[0].fail == 1 and pool.entries[0].active == 0
+
+
+def test_client_aborting_an_upload_frees_slot_when_the_proxy_stops_reading():
+    """A free proxy that accepts CONNECT and then stops reading stalls the upload in drain(); the client
+    slot must still come back once the client aborts."""
+    async def stops_reading(reader, writer):
+        await reader.readuntil(b"\r\n\r\n")
+        writer.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+        await writer.drain()
+        await reader.read(65536)
+        writer.write(b"\x16\x03\x03\x00\x04helo")
+        await writer.drain()
+        try:
+            await asyncio.sleep(60)
+        finally:
+            writer.close()
+
+    async def go():
+        proxy_srv, proxy_port = await serve(stops_reading)
+        rotating = RotatingServer(OrderedPool([result(proxy_port)]), port=0, timeout=0.5)
+        await rotating.start()
+        try:
+            reader, writer = await asyncio.open_connection("127.0.0.1", rotating.port)
+            writer.write(b"CONNECT 127.0.0.1:443 HTTP/1.1\r\n\r\n")
+            await writer.drain()
+            await asyncio.wait_for(reader.readuntil(b"\r\n\r\n"), 2)
+            writer.write(b"\x16\x03\x01\x00\x05hello")
+            await asyncio.wait_for(reader.read(65536), 2)
+            for _ in range(512):  # far more than all the socket buffers on the way hold
+                writer.write(b"x" * 65536)
+                try:
+                    await asyncio.wait_for(writer.drain(), 0.3)
+                except asyncio.TimeoutError:
+                    break
+            await asyncio.sleep(1.5)  # more than the timeout: a paused tunnel stays open
+            assert rotating.stats.active == 1
+            sock = writer.get_extra_info("socket")  # leave like a crashed client: with a reset
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+            writer.transport.abort()
+            await asyncio.sleep(1.5)
+            await settle(rotating)
+            return len(rotating._handlers), rotating.stats.active
+        finally:
+            await rotating.close()
+            proxy_srv.close()
+
+    assert asyncio.run(go()) == (0, 0)

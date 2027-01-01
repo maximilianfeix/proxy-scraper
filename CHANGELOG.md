@@ -4,6 +4,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+- **The rotating server frees the client slot when the client resets during a stalled upload.** A proxy that stopped reading held the upload in a write the client's reset could not reach, so the slot stayed taken. Each stall of `--timeout` seconds now checks whether the client is still connected (Linux only; a paused tunnel still stays open without a limit) (#406)
+
 ## [1.34.1] – 2026-12-27
 
 ### Fixed

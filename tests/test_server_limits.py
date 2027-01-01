@@ -5,6 +5,7 @@ import asyncio
 import base64
 import socket
 import struct
+import sys
 
 import pytest
 
@@ -387,7 +388,8 @@ def test_endless_interim_responses_end_in_502(delay):
     assert pool.entries[0].fail == 1 and pool.entries[0].active == 0
 
 
-@pytest.mark.skipif(not hasattr(socket, "TCP_INFO"), reason="the client's state is only asked of the kernel on Linux")
+@pytest.mark.skipif(not (sys.platform.startswith("linux") and hasattr(socket, "TCP_INFO")),
+                    reason="the client's state is only asked of the kernel on Linux")
 @pytest.mark.parametrize("leave", ["reset", "close"])
 def test_client_leaving_an_upload_frees_slot_when_the_proxy_stops_reading(leave):
     """A free proxy that accepts CONNECT and then stops reading stalls the upload in drain(); the client

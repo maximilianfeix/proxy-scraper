@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import socket
+import sys
 import time
 from collections import deque
 from dataclasses import dataclass, field
@@ -73,7 +74,7 @@ def client_state(writer) -> str:
     if writer.transport.is_closing():
         return "gone"
     sock = writer.get_extra_info("socket")
-    if sock is None or not hasattr(socket, "TCP_INFO"):
+    if sock is None or not (sys.platform.startswith("linux") and hasattr(socket, "TCP_INFO")):
         return "open"
     try:
         state = sock.getsockopt(socket.IPPROTO_TCP, socket.TCP_INFO, 1)[0]
@@ -592,12 +593,14 @@ class RotatingServer:
         keeps a paused tunnel open without a limit."""
         while True:
             seen = answered[0]
+            before = writer.transport.get_write_buffer_size()
             try:
                 await asyncio.wait_for(writer.drain(), self.timeout)
                 return
             except asyncio.TimeoutError:
                 state = client_state(client)
-                if state == "gone" or (state == "finished" and answered[0] == seen):
+                stalled = writer.transport.get_write_buffer_size() >= before  # the proxy took nothing meanwhile
+                if state == "gone" or (state == "finished" and answered[0] == seen and stalled):
                     raise ConnectionResetError("client left during an upload") from None
 
     async def _pipe(self, reader, writer, up: bool, reject_proxy_auth: bool = False,

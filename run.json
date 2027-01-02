@@ -1,0 +1,92 @@
+{
+ "schema": 1,
+ "version": "1.34.1",
+ "started": "2027-01-02T19:22:02+00:00",
+ "finished": "2027-01-02T19:27:29+00:00",
+ "targets": {
+  "basic": "checkip.amazonaws.com",
+  "basic_switches": [],
+  "confirm": "httpbin.org",
+  "content_reference": true,
+  "confirm_fallback": "ipv4.icanhazip.com",
+  "content_fallback": "example.com"
+ },
+ "candidates": 150000,
+ "checked": 150000,
+ "not_checked": 0,
+ "no_verdict_local": 0,
+ "stopped": null,
+ "working": 832,
+ "kept": 832,
+ "checks": {
+  "basic": {
+   "passed": 4139,
+   "failed:bad_status": 10177,
+   "failed:connect_failed": 1,
+   "failed:connect_refused": 10517,
+   "failed:connect_timeout": 57061,
+   "failed:connection_closed": 3312,
+   "failed:handshake_refused": 9681,
+   "failed:invalid_response": 1627,
+   "failed:known_unreachable": 37869,
+   "failed:no_answer": 8943,
+   "failed:own_ip_exposed": 1304,
+   "failed:private_exit_ip": 18,
+   "failed:timeout": 5351
+  },
+  "confirm": {
+   "failed:bad_status": 23,
+   "failed:connect_refused": 55,
+   "failed:connect_timeout": 1138,
+   "failed:connection_closed": 172,
+   "failed:exit_ip_mismatch": 26,
+   "failed:handshake_refused": 4,
+   "failed:invalid_response": 981,
+   "failed:no_answer": 159,
+   "failed:timeout": 11,
+   "passed": 1604
+  },
+  "content": {
+   "failed:content_mismatch": 772,
+   "passed": 628,
+   "unavailable:bad_status": 11,
+   "unavailable:connect_refused": 6,
+   "unavailable:connect_timeout": 152,
+   "unavailable:connection_closed": 18,
+   "unavailable:handshake_refused": 1,
+   "unavailable:no_answer": 15,
+   "unavailable:timeout": 1
+  },
+  "https": {
+   "failed:connect_refused": 8,
+   "failed:connection_closed": 76,
+   "failed:timeout": 251,
+   "failed:tls_certificate_invalid": 37,
+   "failed:tunnel_refused": 112,
+   "passed": 348
+  },
+  "fallback": {
+   "failed:bad_status": 5,
+   "failed:connect_timeout": 2160,
+   "failed:connection_closed": 5029,
+   "failed:handshake_refused": 8250,
+   "failed:invalid_response": 247,
+   "failed:known_unreachable": 1235,
+   "failed:no_answer": 76,
+   "failed:timeout": 6713,
+   "passed": 34
+  },
+  "second_chance": {
+   "failed": 1562,
+   "passed": 309
+  }
+ },
+ "fallback": {
+  "tried": 23749,
+  "found": 34
+ },
+ "changed_pages": {
+  "with_script_tag": 46,
+  "without_script_tag": 726
+ }
+}
